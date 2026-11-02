@@ -5,7 +5,6 @@ Approach related to how to practice or get ready for interview
 - ai --> tips + new knowledge + that course complete
 - managerial --> intro vala doc
 
-
 ---
 
 Method to explain recursion:
