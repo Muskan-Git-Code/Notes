@@ -36,9 +36,7 @@ void f3(int& a, int& b);       // Call by reference (address is passed, and made
 
 **3. Method References:** Refer method of functional interface to an existing method, using scope resolution operator (::). `ClassName::functionName`, Example: `Demo::fn1 `
 
-**4. forEach Method:** Iterates over collection of items, similar to for loop.
-
-**5. Optional Class:** Helps avoid null pointer exception. Example:
+**4. Optional Class:** Helps avoid null pointer exception. Example:
 ```java
 import java.util.Optional;
 void fn() {
@@ -47,13 +45,35 @@ void fn() {
   return Optional.empty();
 }
 ```
-**6. Try-With-Resources:** Automatically closes files/ resources at end, without explicitly file.close() statement in finally block.
+
+### Major Features in Java 17
+1. **Sealed Classes:** Restrict which classes can extend or implement them. Example: `sealed class Shape permits Circle, Square {}`
+2. **Records:** Final immutable class where one-liner replaces boilerplate getters, setters, equals(), and hashCode(). Example: `public record User(String name, int age) {}`
+3. **Text Blocks:** Multi-line string formatting without using `\n` or `+` for better readability. Example:
 ```java
-void fn() {
-    try (BufferedReader br = new BufferedReader(new FileReader("file.txt"))) {
-        System.out.println(br.readLine());
-}}
+   String json = """
+   {
+   "name": "Alex",
+   "status": "Active"
+   }
+   """;
 ```
+
+### Major Features in Java 21
+1. **Virtual Threads:** Running massive background jobs without running out of server memory. Example: 
+`try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {   executor.submit(() -> System.out.println("Running light!")); }`
+
+2. **Smart Switch Expressions:** Checks the object type and extracts data in a single step inside a switch block. Example:
+```
+switch (shape) {
+  case Circle c -> System.out.println("Circle with radius: " + c.radius());
+  case Rectangle r -> System.out.println("Rectangle with width: " + r.width() + " and height: " + r.height());
+  default -> throw new IllegalArgumentException("Unknown shape: " + shape);
+}
+```
+
+3. **Implicitly Declared Classes:** No "public class Main", no "String[] args" boilerplate needed.  Example: `void main() {   System.out.println("Hello, World!"); }`
+
 ---
 
 ### SOLID Principles
@@ -71,7 +91,7 @@ Help in writing clean, maintainable, and scalable code.
 ---
 
 ### **Language Processing Systems:**
-* **C++:**
+**C++:**
 > **Source Code** (.cpp) → **Preprocessor** (Processes code before compilation) → **Compiler** (Converts source code to assembly code) → **Assembler** (Changes assembly code to object code i.e. .obj file) → **Linker** (Links object file & library files i.e. .exe file) → **Loader** (Loads into main memory) → **Main Memory** (Program executes)
 
 **Java:**
@@ -147,6 +167,8 @@ A mechanism used to handle errors. It can be:
 
 **Global Exception Handling:** Managing exceptions across entire application using custom exception classes.
 
+**Custom Exception:** Clearer error messages than throwing default exceptions.
+
 **Exception Handling Keywords:**
 * `try`: Main code block, always followed by catch block to test errors.
 * `catch`: Handle the exception.
@@ -168,7 +190,7 @@ public class Demo {
 }
 ```
 
-### `throw` and `throws` Example
+### `throw`, `throws` and `custom exception` Example
 ```java
 @ResponseStatus(HttpStatus.BAD_REQUEST)
 public class NoSuchAgeException extends Exception {
@@ -207,8 +229,8 @@ public class Demo {
 * **Memory Model:** Defines rules for how memory is read/written across threads. Java provides `volatile` keyword to ensure visibility of changes across threads, and handles through `locks` and `synchronized` blocks to control access to shared resources.
 
 
-* **Process:** A program in execution.
-* **Thread:** Lightweight process that shares the same address space.
+* **Process:** A program in execution. Example: chrome window.
+* **Thread:** Lightweight process that shares the same address space. Example: chrome tab.
 * **Multithreading:** Allows executing multiple threads concurrently (side by side). Used in games, animations, etc., for better CPU utilization. 
 * **Thread Lifecycle States:** New → Runnable → Running → Blocked → Terminated
 * **Thread Synchronization:** Controls access to shared resources to prevent conflicts. Techniques: **Mutual Exclusion** (using synchronized keyword), **Inter-thread Communication** (using wait(), notify(), notifyAll())
@@ -229,7 +251,6 @@ public class Demo {
 
 * **Typecasting:** Converting a variable from one datatype to another. Example: `int a=5;`    `float f= (float)a;`
 
-
 * **Variable Scope:** Defines accessibility of variable. It can be: 
   * **Local:** within method
   * **Instance/ Global:** within class outside method, not static. Doesn't exist in java.
@@ -247,7 +268,7 @@ public class Demo {
   * **public:** Everywhere accessible
 
 
-* **Wrapper Classes:** Used to treat primitives as objects (Boxing), and vise-versa (UnBoxing). It is helpful in collections. Example:
+* **Wrapper Classes:** Used to treat primitives as objects (Boxing), and vice versa (UnBoxing). It is helpful in collections. Example:
     ```java
     int a = 10;
     Integer i = Integer.valueOf(a); // Boxing
@@ -269,11 +290,20 @@ public class Demo {
 * **Thread Safety:** Ensures correct program behavior in multithreaded environments. It can be achieved by using immutable objects, locks, ConcurrentHashMap, and synchronized methods.
 
 * **String Pool:** A collection of strings in JAVA's heap memory.
-    - Strings are **immutable** (cannot change value once assigned).
+    - Strings are **immutable** (cannot change value once assigned, safer in multithreaded code).
     - Mutable strings are StringBuffer (Thread-safe) and StringBuilder (More efficient, not thread-safe).
     - It can be created through string literal `String s1 = "Hello";` or using new keyword `String s2 = new String("Hello");`.
 
 * **Immutable classes:** `final` class, having `private`, `final` data members, and only getter methods (no setters)
+
+
+* **== vs .equals():** `==` compares memory address, while `.equals()` compares actual content. Example:
+```
+String s1 = "hi"; String s2 = "hi"; {same memory address in string pool}
+String s3 = new String("hi"); {new memory allocated}
+s1==s2;   s1.equals(s2);  s2.equals(s3);  // true
+s1==s3;   // false
+```
 
 
 * **instanceof Operator:** Used to check if an object is an instance of a specific class. `if (user instanceof Emp) { ... }`
@@ -283,7 +313,6 @@ public class Demo {
 * **@Override Annotation:** Safety check which indicates method intentionally overrides superclass method.
 * **Field class:** Represents class member variable (field) at runtime. `Field field= Product.class.getDeclaredField("price");   field.getName();`
 * **Pageable:** Returns abstract pagination information. `Pageable pageable = PageRequest.of(page, size, Sort.Direction.ASC, sortBy);`
-* **Record:** Final immutable class. `record Pair(int x, int y){}`
 ---
 
 ## Git Commands

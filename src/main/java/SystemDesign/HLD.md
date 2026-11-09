@@ -238,9 +238,10 @@ In real world systems, we use two-phase reservation pattern with TTL (Time to Li
 * **DataCenter:** Grouping of nodes based on geographical area
 
 
-* 🔑 **Authentication:** Verifies user identity, like using OAuth, JWT (JSON Web Tokens, are stateless token passed in headers).
-* 🔓 **Authorization:** Determines what user can do, like role-based access control. Example: Access for rider vs driver vs admin could be different.
-
+* 🔑 **Authentication:** Verifies user identity, like using OAuth, JWT (JSON Web Tokens, are stateless token passed in headers). Example: login with email. It can be:
+  * **Session-based:** Server stores session info in memory or DB, and returns a session ID (often in cookie format) to client for subsequent requests to know the userId.
+  * **token-based:** Server generates a stateless token (like JWT) and returns to client for subsequent requests to know the userId.
+* 🔓 **Authorization:** Checks permission after identity is known, like role-based access control. Example: user having admin access or not.
 
 * **TCP/IP (Transmission control protocol):** Provides ordered deliver of data from user to server (e.g., HTTP).
 * **TLS (Transport Layer Security):** Encrypts data in transit and authenticates endpoints, ensuring only trusted services communicate securely (e.g., HTTPS).
