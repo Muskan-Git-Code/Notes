@@ -273,7 +273,6 @@ If all below 4 condition satisfy then deadlock may occur.
 ---
 
 ---
-
 # 🤖 Generative AI
 - **Artificial Intelligence (Think):** Intelligence in machine. Example: Chatbot helping you to order.
 - **Machine Learning (Learn):** AI that learns from data to make predictions. Example: you order often on weekends.
@@ -292,6 +291,18 @@ If all below 4 condition satisfy then deadlock may occur.
 - 🎵 **Audio Models:** Example: Google MusicLM
 - 🎥 **Video Models:** Example: Google Veo
 
+- **When to use AI?** → Repetitive tasks, creative suggestions, large data summarization, generating context.
+- **When not to use AI?** → Sensitive/confidential data, require critical judgments.
+- **When to use ML over GenAI** → When tasks involve structured data, predictions, or pattern detection.
+- **How do you stay up to date on Al improvements and innovations?** → I stay updated by exploring new AI releases, following community discussions, webinars, using AI tools and copilots in daily development.
+
+
+- **What’s prompt engineering?** → Designing inputs/ prompts to get accurate and useful responses from LLMs. We can leverage prompts by crafting clear, context-rich prompts for accurate results. `Good Prompt= role+ task+ rules/constraints+ output format+ example` Example: while generating Java code, I specify the system prompt ("You are a senior SDE"), language ("expert in java"), problem ("Solve this.."), expected outcome ("accurate result, followed best practices, no failures"), constraints ("1 million data streaming"), and example ("..") to get precise, reliable solutions.
+---
+
+### LLM Details:
+An LLM Api sends instructions and context to model for receiving structured output
+
 ### 🏗️ LLM Model Roles & State
 - **Roles** →
   - *System Prompt* → Defines behavior (“You are a helpful coding assistant”), hidden from user.
@@ -306,53 +317,20 @@ If all below 4 condition satisfy then deadlock may occur.
 > - **Ollama** → Run open‑source LLMs locally (like gpt-4, gemini); data stays secure, faster inference, no external sharing.
 ---
 
-- **When to use AI?** → Repetitive tasks, creative suggestions, large data summarization, generating context.
-- **When not to use AI?** → Sensitive/confidential data, require critical judgments.
-- - **When to use ML over GenAI** → When tasks involve structured data, predictions, or pattern detection.
-- **How do you stay up to date on Al improvements and innovations?** → I stay updated by exploring new AI releases, following community discussions, webinars, using AI tools and copilots in daily development.
-
-
-- **What’s prompt engineering?** → Designing inputs/ prompts to get accurate and useful responses from LLMs.
-- **How do you leverage prompts?** → I craft clear, context-rich prompts for accurate results. Example: while generating Java code, I specify the system prompt ("You are a senior SDE"), language ("expert in java"), problem ("Solve this.."), expected outcome ("accurate result, followed best practices, no failures"), constraints ("1 million data streaming"), and example ("..") to get precise, reliable solutions.
----
-
 ### Example of Ollama API to showcase how LLM works:
 ```
 curl --location 'http://localhost:11434/api/chat' \
 --header 'Accept: */*' \
 --header 'Content-Type: application/json' \
 --data '{
-    "model": "gemma3:4b",
-    "messages": [
-        {
-            "role": "system",
-            "content": "You are an intelligent senior staff software engineer. Task: To help users with their java codes. Outcomes - Your response should be accurate, no failures."
-        },
-        {
-          "role": "user",
-          "content": "Hi"
-        },
-        {
-          "role": "assistant",
-          "content": "Hello! How can I help you today?"
-        },
-        {
-          "role": "user",
-          "content": "My name is Lelouch. whats yours"
-        },
-        {
-          "role": "assistant",
-          "content": "That'\''s a nice name, Lelouch. I don'\''t have a personal name."
-        },
-        {
-          "role": "user",
-          "content": "how is the weather today?"
-        },
-        {
-          "role": "assistant",
-          "content": "Lelouch, Today it’s sunny ~ 29 °C (85 °F)."
-        }
+    "model": "gemma3:4b",   // which LLM to use
+    "input": [  // system + user messages
+        { "role": "system", "content": "you are a consice support assistant." },
+        { "role": "user", "content": "Summarize this ticket in 2 bullet points." }
     ],
-    "stream": false
+    "temperature": 0.2,     // controls randomness from more accurate/known to creative/ brainstorming i.e. 0 to 1
+    "max_tokens": 120,   // limit on output length
+    "response_format"= { "type":"json_object" }    // gives structured output in specific format
 }'
 ```
+
