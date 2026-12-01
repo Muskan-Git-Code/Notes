@@ -214,7 +214,7 @@ In real world systems, we use two-phase reservation pattern with TTL (Time to Li
 
 
 * **Stateful Systems** saves status and session info, and have low latency. Like, online shopping cart.
-* **Stateless Systems** serves response back as per given state, and is resilient to server failure (as doesn't store session info). Like games.
+* **Stateless Systems** serves response back as per given state, and is resilient to server failure (as doesn't store session info i.e. no in-built memory). Like games.
 
 
 * **Synchronous:** (Single thread) One task at a time, blocking

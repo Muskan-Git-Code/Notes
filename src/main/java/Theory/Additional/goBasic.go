@@ -5,7 +5,7 @@ import ("fmt"; "math"; "errors")  // fmt: format strings, math: mathematical fun
 Golang: An open source programming language for writing simple, reliable, and efficient software with in-built concurrency support.
 
 - `package main` defines executable program, and `main()` is the entry point.
-- To run go file: go run filename.go
+- To run go file: go run filename.go  {go run .\src\main\java\Theory\Additional\goBasic.go}
 
 Goroutines: Lightweight concurrent functions managed by Go runtime. Channels are used for communication between goroutines, mutexes for protecting shared data and context for managing goroutine lifecycles.
 */
