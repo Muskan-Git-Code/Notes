@@ -1,172 +1,96 @@
 r"""
-Python basics: a small, runnable guide to the concepts used most often.
+Python: Python is a high-level, general-purpose programming language.
 
 Run from the repository root:
-    py .\src\main\java\Theory\Additional\pythonBasic.py
+    python3 src/main/java/Theory/Additional/pythonBasic.py
 
-Memory hints:
-- Indentation creates code blocks; Python does not use { } for them.
-- Variables get their type from their value; you do not declare the type.
-- Lists change, tuples stay fixed, sets keep unique values, dictionaries map keys to values.
-- A function gives a result with return; without return, its result is None.
 """
 
 import math
 
-
-# A function: def, parameters, colon, indented body.
-# Type hints describe intended types, but Python does not enforce them at runtime.
-def calculate(a: int, b: int) -> tuple[int, int]:
-    """Return two values; Python packs them into a tuple."""
-    return a + b, a * b
-
-
-def greet(name: str, greeting: str = "Hello") -> str:
-    """The default is used when greeting is not supplied."""
-    return f"{greeting}, {name}!"
-
-
-def say_hello() -> None:
-    """A function without return implicitly returns None."""
-    print("This function has no return statement.")
-
-
-def sum_all(*numbers: int) -> int:
-    """*args collects any number of positional arguments into a tuple."""
-    return sum(numbers)
-
-
-def describe_person(**details: str) -> str:
-    """**kwargs collects named arguments into a dictionary."""
-    return f"{details['name']} is a {details['job']}."
-
-
-def squares(limit: int):
-    """yield makes a generator: it produces values one at a time."""
-    for number in range(limit):
-        yield number * number
+# Type hints describe the expected types. Python does not enforce them at runtime.
+def score_summary(name: str, *scores: int, greeting: str = "Hello", **details: str) -> tuple[str, int]:
+    """Collect extra positional arguments in a tuple and extra keywords in a dict."""
+    subject = details.get("subject", "Python")
+    return f"{greeting}, {name}! Subject: {subject}", sum(scores)
 
 
 class User:
-    """A class describes objects; __init__ initializes each new object."""
-
     def __init__(self, name: str, age: int):
-        self.name = name  # self refers to this object (similar to this in Java).
+        self.name = name  # self is the object being initialized.
         self.age = age
 
     def introduce(self) -> str:
         return f"I'm {self.name}, age {self.age}."
 
 
-class Student(User):
-    """A class can inherit attributes and methods from another class."""
-
+class Student(User):  # Student inherits introduce() from User.
     def __init__(self, name: str, age: int, subject: str):
-        super().__init__(name, age)  # Initialize the parent class.
+        super().__init__(name, age)  # Let User initialize the shared attributes.
         self.subject = subject
 
 
 def main():
-    print("=== Variables and types ===")
-    name = "Alex"                 # str: text
-    age = 25                      # int: whole number
-    height = 1.72                 # float: decimal number
-    is_learning = True            # bool: True or False (capitalized)
-    nothing = None                # None means no value; similar to null.
-    print(name, age, height, is_learning, nothing)
-    print(type(age).__name__, isinstance(height, float))
+    print("=== Variables and strings ===")
+    # Python determines variable type automatically.
+    name= 5;    print(name, type(name))     # 5 <class 'int'>
+    name= "Muskan";     print("Hello", name)    # Hello Muskan
 
-    print("\n=== Operators and strings ===")
-    print("7 / 2 =", 7 / 2, "| 7 // 2 =", 7 // 2, "| 7 % 2 =", 7 % 2)
-    print("2 ** 3 =", 2 ** 3)      # ** means exponent; ^ is not exponentiation.
-    print(f"{name} is {age} years old.")  # f-string inserts values inside { }.
-    print("Python"[0], "Python"[1:4], "Python"[-1])  # Indexing starts at 0.
-    print("py" in "python", "Python".lower())
+    # Strings are immutable and methods such as upper() return a new string; they do not change the original.
+    print(name.upper(), name.lower(), name.replace("s", "z"), name.split("k"), len(name))   # MUSKAN muskan Muzkan ['Mus', 'an'] 6
 
-    print("\n=== Conditions ===")
-    if age < 13:
-        age_group = "child"
-    elif age < 18:
-        age_group = "teenager"
-    else:
-        age_group = "adult"
-    print("if / elif / else:", age_group)
-    print("None check:", nothing is None)  # Use `is None` for None checks.
-    print("Truthy values:", bool("text"), bool(0))  # Empty/zero values are false.
+    print("\n=== Operators ===")
+    print(7 / 2, 7 // 2, 7 % 2, 2 ** 3)  # Division, floor division, remainder, power.
 
-    print("\n=== Loops ===")
-    for number in range(1, 4):   # range(1, 4) produces 1, 2, 3 (end is excluded).
-        print("for:", number)
+    print("\n=== loops and conditional statements ===")
     count = 0
     while count < 2:
         print("while:", count)
         count += 1
-    for number in range(5):
-        if number == 1:
-            continue             # Skip this round of the loop.
-        if number == 3:
-            break                # Stop the loop.
+
+    for number in range(1, 5): # range(1, 5) produces 1, 2, 3, 4 (end is excluded).
+        if number == 1: continue    # Skip this round of the loop.
+        if number == 3: break       # Stop the loop.
         print("break / continue:", number)
 
+
     print("\n=== Collections ===")
-    numbers = [10, 20, 30]       # list: ordered, changeable, allows duplicates.
-    numbers.append(40)
-    numbers[0] = 5
-    print("list:", numbers, "first:", numbers[0], "slice:", numbers[1:3])
+    list = [10, 20, 30]       # list: ordered, changeable, allows duplicates.
+    list.append(40);    list.remove(20);     list[0] = 5
+    print("list:", list, "first:", list[0], "slice:", list[1:3])   # list: [5, 30, 40] first: 5 slice: [30, 40]
 
-    point = (3, 5)                # tuple: ordered, but cannot be changed in place.
-    x, y = point                  # Unpacking assigns tuple values to variables.
-    print("tuple:", point, "unpacked:", x, y)
+    point = (3, 5);     x, y= point     # tuple: ordered, but cannot be changed in place.
+    print("tuple:", point, "unpacked to variables:", x, y)  # tuple: (3, 5) unpacked to variables: 3 5
 
-    unique_numbers = {1, 2, 2, 3}  # set: unique values; order is not guaranteed.
-    unique_numbers.add(4)
-    print("set:", sorted(unique_numbers), "contains 3:", 3 in unique_numbers)
+    set = {1, 2, 2, 6}  # set: unique values; order is not guaranteed.
+    set.add(4);     print("set:", sorted(set), "contains 3:", 3 in set)     # set: [1, 2, 4, 6] contains 3: False
 
-    person = {"name": name, "age": age}  # dict: key -> value.
-    person["city"] = "London"
-    print("dict:", person, "name:", person["name"])
-    print("safe lookup:", person.get("country", "not set"))
+    person = {"name": name, "age": 44}  # dictionary: key -> value.
+    person["city"] = "London";  print("dict:", person, "name:", person.get("name", "not set"))   # dict: {'name': 'Muskan', 'age': 44, 'city': 'London'} name: Muskan
 
-    print("\n=== Looping through collections ===")
-    for index, value in enumerate(numbers):
-        print(f"index {index}: {value}")
-    for number, letter in zip([1, 2], ["a", "b"]):
-        print("zip:", number, letter)
+
+    print("\n=== Sorting and Useful built-in functions ===")
+    sorted(list);   list.sort();    # sorted() returns a new list. sort() changes the original list in place.
+    sum(list);   max(list);    min(list);   abs(-10);   len(list)    # sum: 75, max: 40, min: 5, abs: 10, len: 3
+
 
     print("\n=== Functions ===")
-    total, product = calculate(2, 3)  # Multiple return values are unpacked.
-    print("sum and product:", total, product)
-    print(greet("Sam"), greet("Sam", greeting="Welcome"))
-    print("arbitrary arguments:", sum_all(1, 2, 3))
-    print("keyword arguments:", describe_person(name="Sam", job="developer"))
-    result = say_hello()
-    print("function result:", result)
-
-    print("\n=== Comprehensions and generators ===")
-    even_squares = [number * number for number in range(6) if number % 2 == 0]
-    print("list comprehension:", even_squares)
-    print("generator values:", list(squares(4)))
+    print(score_summary("Sam", 10, 20))  # Uses the default greeting.
+    message, total = score_summary("Sam", 10, 20, greeting="Welcome", subject="Math")
+    print(message, total)  # Unpack the returned tuple. Functions without return give None.
 
     print("\n=== Classes and inheritance ===")
-    user = User("Jordan", 30)
     student = Student("Taylor", 20, "Python")
-    print(user.introduce())
     print(student.introduce(), "studies", student.subject)
 
     print("\n=== Errors and exceptions ===")
     try:
-        result = 10 / 0
+        print(10 / 0)
     except ZeroDivisionError as error:
-        print("except handles an expected error:", error)
+        print("Caught:", error)
     finally:
-        print("finally runs whether there was an error or not.")
-
-    print("\n=== Modules ===")
-    print("Import a module, then use module.function:", math.sqrt(16))
+        print("finally always runs.")
 
 
-# A module can be imported without running its examples. This block runs only
-# when this file is executed directly.
-if __name__ == "__main__":
+if __name__ == "__main__":  # Run the examples only when this file is run directly.
     main()
-
