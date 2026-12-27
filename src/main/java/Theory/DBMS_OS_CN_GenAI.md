@@ -298,22 +298,36 @@ If all below 4 condition satisfy then deadlock may occur.
 
 
 - **What’s prompt engineering?** → Designing inputs/ prompts to get accurate and useful responses from LLMs. We can leverage prompts by crafting clear, context-rich prompts for accurate results. `Good Prompt= role+ task+ rules/constraints+ output format+ example` Example: while generating Java code, I specify the system prompt ("You are a senior SDE"), language ("expert in java"), problem ("Solve this.."), expected outcome ("accurate result, followed best practices, no failures"), constraints ("1 million data streaming"), and example ("..") to get precise, reliable solutions.
+
+### AI Agents and Orchestration
+**Orchestrator:** Coordinates between multiple agents for the final output.
+- **Single Agent Workflow System:** One agent handles entire task end to end. Used for simple tasks.
+- **Multi-Agent Workflow System:** Multiple agents collaborate each handling part of the task. Used for complex tasks and parallelism. 
+
+Example: For a competitive analysis report, we can have AI specialist agents like;
+1. **Planner Agent:** Breaks objective into specific research tasks
+2. **Researcher Agent:** Multiple agents working in parallel to gather deep researched information on each task
+3. **Analyst Agent:** Synthesis gathered research to identify patterns and gather insights
+4. **Writer Agent:** Takes analysis and produce narrative focused on tone, clarity and structure
+5. **Validator Agent:** Reviews final documentation to check sources, logic, consistency
+
 ---
 
 ### LLM Details:
-An LLM Api sends instructions and context to model for receiving structured output
-
-### 🏗️ LLM Model Roles & State
-- **Roles** →
-  - *System Prompt* → Defines behavior (“You are a helpful coding assistant”), hidden from user.
-  - *User Prompt* → Input request.
-  - *Assistant Prompt* → Model’s reply.
-  - *Tool Role* → External actions (APIs, DB queries).
-
-- **Stateless Nature** →
-  - Each request is independent; no built‑in memory.
-  - “Memory” is simulated by re‑sending **conversation history** in every request.
-
+1. **LLM API:** Send instructions and context to a model to get structured output, often with controls like temperature, max tokens, and output format. It is stateless, so any “memory” comes from resending conversation history each time.
+7. **Tokenization:** Small pieces of text that model reads and generates.
+3. **Prompt Role:** System prompt (hidden, defines behavior), User prompt (input request), Assistant prompt (model’s reply).
+4. **Vector DB:** Used when the system needs to search external knowledge semantically. It stores embeddings (text converted into number-vectors/coordinates), so relevant context can be retrieved quickly.
+5. MCP (Model Content Protocol): Connects AI to tools and data. Architecture: Host App (end-user interacts like ChatGPT) → MCP Client (manages data flow from Host to Server) → MCP Server (aware of permissions and helps connecting LLM to tools) → Tools/DBs (external systems for data retrieval or actions).
+5. **RAG:** Improves answers using retrieved context from your docs/data, not just training memory. This helps reduce hallucinations. RAG is Retrieval (find relevant info), Augmented (add it to the prompt), Generation (produce the answer).
+6. **Tool calling:** Capability of model to interact with live systems and perform actions like function/API calls, DB lookups, sending emails, or fetching external data.
+2. **Skill:** A reusable instruction set for a specific task.
+3. **Plugin:** An installable skill that brings new capabilities to the model, like glean knowledge inside cursor.
+3. **Agent:** A program that can perform tasks autonomously, often using LLMs and tools.
+7. **Observability & optimization:** Good AI systems are smart, fast, cheap, and reliable. Production AI always balances accuracy, latency, cost, and fallback behavior.
+   - **Evals** = evaluates/ tests for quality, correctness, relevance, latency, token usage, and reliability; by asking right set of questions like “did it fetch correct doc, is the info relevant, etc”.
+   - **Guardrails** = safety boundaries like input/output checks, policy validation, blocking risky actions, and human approval when needed
+ 
 > - **Ollama** → Run open‑source LLMs locally (like gpt-4, gemini); data stays secure, faster inference, no external sharing.
 ---
 
@@ -333,4 +347,6 @@ curl --location 'http://localhost:11434/api/chat' \
     "response_format"= { "type":"json_object" }    // gives structured output in specific format
 }'
 ```
+
+---
 

@@ -330,6 +330,7 @@ git stash, git stash pop  // for temporarily saving changes in a branch
 
 ## Spring Framework
 * **Spring:** An open-source framework designed to create java production ready applications in efficient way with minimal configuration, embedded web servers, and starter dependencies.
+* **Spring AI:** Integrating AI into spring applications.
 
 
 * **Spring MVC:** Based on **Model-View-Controller (MVC)** architecture, Primarily used for developing web applications.

@@ -108,7 +108,11 @@ Handling large amount of requests at once and responds quickly with the latest i
 
 ### 📬 Message / Processing/ Task Queue (Producer-Consumer problem)
 Used for asynchronous (multi-thread) communication between producers and consumers. It gives better performance as producer/ consumer works independently, loosely coupled. Example: Kafka (High performance data pipelines), RabbitMQ, AWS SQS.
-> **Workflow:** Producer sends task → Queue stores it and assigns to server → If delayed, reassigns to next available server
+> **Workflow:** Producer sends task → Queue stores it and assigns to server → If delayed, reassigns to next available server 
+
+### 📢 Event Driven System: 
+It's built around events—state changes like OrderCreated or PaymentFailed — that producers publish to a broker or bus and other services consume asynchronously, enabling independent reactions, loose coupling, scalability, and resilience.
+
 ---
 
 ### 📂 Databases
